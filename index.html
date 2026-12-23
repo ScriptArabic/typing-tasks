@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>مهام الكتابة</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Noto+Kufi+Arabic:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="aura"><i></i><i></i><i></i></div>
+<div class="langbar"><div class="seg" id="langSeg"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+  <main>
+<section class="glass screen" id="welcome">
+<span class="kick" data-t="k1">أدوات جمع البيانات للمشاركين</span>
+<h1 data-t="k2">مرحبًا بك</h1>
+<table class="info">
+<tr><th data-t="k3">عنوان البحث</th><td data-t="k4">نظام يكتشف النصوص المكتوبة بلغة لوحة المفاتيح الخاطئة ويصححها بالاعتماد على السياق باستخدام الذكاء الاصطناعي</td></tr>
+<tr><th data-t="k5">الباحث الرئيس</th><td data-t="k6">البروفيسورة هند الخليفة</td></tr>
+<tr><th data-t="k7">الجهة</th><td data-t="k8">جامعة الملك سعود</td></tr>
+<tr><th data-t="k9">عضو الفريق البحثي</th><td data-t="k10">حور علي محمد</td></tr>
+</table>
+<button class="btn" data-go="consent" data-t="k11">ابدأ</button>
+</section>
+<section class="glass screen" hidden="" id="consent">
+<span class="kick" data-t="k12">أولًا</span>
+<h1 data-t="k13">خطاب المشارك والموافقة</h1>
+<div class="block">
+<h2 data-t="k14">أهداف البحث</h2>
+<ol>
+<li data-t="k15">جمع أمثلة حقيقية لأخطاء الكتابة بتخطيط لوحة المفاتيح الخاطئ (عربي وإنجليزي) من مستخدمين بالغين</li>
+<li data-t="k16">قياس دقة نظام التصحيح الآلي على هذه الأخطاء ومقارنتها بدقته على الأخطاء المولدة آليًا</li>
+<li data-t="k17">تصنيف أنواع الأخطاء الفعلية ومعرفة نسبة تكرار كل نوع</li>
+<li data-t="k18">بناء مجموعة بيانات منزوعة الهوية يستفيد منها الباحثون</li>
+</ol>
+</div>
+<div class="block">
+<h2 data-t="k19">المشاركون</h2>
+<p data-t="k20">بالغون (18 سنة فأكثر) من الجنسين ممن يكتبون بالعربية والإنجليزية يوميًا على الحاسب من طلاب الجامعة والموظفين</p>
+</div>
+<div class="block">
+<h2 data-t="k21">ما يطلب من المشارك</h2>
+<ul>
+<li data-t="k22">مهام كتابة مضبوطة، يكتب المشارك نصوصًا قصيرة محددة تتنقل بين تطبيقين ولغتين في جلسة واحدة مدتها نحو 20 دقيقة عبر صفحة ويب</li>
+<li data-t="k23">أداة تسجيل أخطاء الكتابة الطبيعية، تعمل على جهاز المشارك مدة أسبوع إلى أسبوعين على نظام macOS</li>
+</ul>
+</div>
+<div class="block">
+<h2 data-t="k24">البيانات</h2>
+<ul>
+<li data-t="k25">لا يطلب اسم المشارك في أي أداة ويعطى كل مشارك رقمًا</li>
+<li data-t="k26">تسجل أداة التسجيل الكلمة التي وقع فيها الخطأ وما حولها فقط وليس كل ما يكتبه المشارك</li>
+<li data-t="k27">لا تسجل الأداة خانات كلمات المرور ولا ترسل بيانات عبر الإنترنت</li>
+<li data-t="k28">يراجع المشارك سجله ويحذف منه ما يشاء قبل تسليمه</li>
+<li data-t="k29">قد ترد معلومات شخصية عرضًا في النصوص فتزال قبل حفظ البيانات</li>
+</ul>
+</div>
+<div class="block">
+<h2 data-t="k30">السرية</h2>
+<ul>
+<li data-t="k31">المعلومات سرية وتستخدم للبحث العلمي فقط</li>
+<li data-t="k32">يطلع الواسمان على البيانات بعد إزالة ما يدل على الهوية</li>
+</ul>
+</div>
+<div class="block">
+<h2 data-t="k33">المشاركة</h2>
+<p data-t="k34">المشاركة تطوعية ودون مقابل</p>
+</div>
+<div class="block">
+<h2 data-t="k35">حفظ البيانات</h2>
+<ul>
+<li data-t="k36">تحذف البيانات الخام بعد سنة من انتهاء البحث</li>
+<li data-t="k37">تحفظ مجموعة البيانات منزوعة الهوية لأغراض البحث العلمي</li>
+<li data-t="k38">يحق للمشارك طلب حذف بياناته خلال شهر من مشاركته باستخدام رقم المشارك الذي يعطى له</li>
+</ul>
+</div>
+<div class="block">
+<h2 data-t="k39">الموافقة</h2>
+<label class="check">
+<input id="agree" type="checkbox"/>
+<span data-t="k40">أوافق على المشاركة في هذا البحث</span>
+</label>
+<p class="optq" data-t="k41">أوافق على نشر أمثلة من النصوص التي كتبتها ضمن مجموعة بيانات بحثية بعد إزالة ما يدل على الهوية (اختياري)</p>
+<div class="opts">
+<label><input name="publish" type="radio" value="yes"/><span data-t="k42">أوافق</span></label>
+<label><input checked="" name="publish" type="radio" value="no"/><span data-t="k43">لا أوافق</span></label>
+</div>
+</div>
+<button class="btn" data-go="form" data-t="k44" disabled="" id="consentNext">التالي</button>
+</section>
+<section class="glass screen" hidden="" id="form">
+<span class="kick" data-t="k45">ثانيًا</span>
+<h1 data-t="k46">استمارة بيانات المشارك</h1>
+<p data-t="k47">بلا اسم</p>
+<div class="block">
+<h2 data-t="k48">الفئة العمرية</h2>
+<div class="opts">
+<label><input name="age" type="radio" value="18-24"/><span data-t="k49">18 إلى 24</span></label>
+<label><input name="age" type="radio" value="25-34"/><span data-t="k50">25 إلى 34</span></label>
+<label><input name="age" type="radio" value="35-44"/><span data-t="k51">35 إلى 44</span></label>
+<label><input name="age" type="radio" value="45+"/><span data-t="k52">45 فأكثر</span></label>
+</div>
+</div>
+<div class="block">
+<h2 data-t="k53">نوع الجهاز</h2>
+<div class="opts">
+<label><input name="device" type="radio" value="desktop"/><span data-t="k54">حاسب مكتبي</span></label>
+<label><input name="device" type="radio" value="laptop"/><span data-t="k55">حاسب محمول</span></label>
+</div>
+</div>
+<div class="block">
+<h2 data-t="k56">نظام التشغيل</h2>
+<div class="opts">
+<label><input name="os" type="radio" value="macOS"/><span>macOS</span></label>
+<label><input name="os" type="radio" value="Windows"/><span>Windows</span></label>
+</div>
+</div>
+<div class="block" hidden="" id="macBlock">
+<h2 data-t="k57">تخطيط لوحة المفاتيح العربية في ماك</h2>
+<div class="opts">
+<label><input name="mac_layout" type="radio" value="Arabic"/><span data-t="k58">عربي</span></label>
+<label><input name="mac_layout" type="radio" value="Arabic - PC"/><span data-t="k59">عربي - PC</span></label>
+<label><input name="mac_layout" type="radio" value="Arabic - QWERTY"/><span data-t="k60">عربي - QWERTY</span></label>
+<label><input name="mac_layout" type="radio" value="unknown"/><span data-t="k61">لا أعرف</span></label>
+</div>
+</div>
+<div class="block" hidden="" id="winBlock">
+<h2 data-t="k62">تخطيط لوحة المفاتيح العربية في ويندوز</h2>
+<div class="opts">
+<label><input name="win_layout" type="radio" value="Arabic (101)"/><span data-t="k63">عربي (101)</span></label>
+<label><input name="win_layout" type="radio" value="Arabic (102)"/><span data-t="k64">عربي (102)</span></label>
+<label><input name="win_layout" type="radio" value="Arabic (102) AZERTY"/><span data-t="k65">عربي (102) AZERTY</span></label>
+<label><input name="win_layout" type="radio" value="unknown"/><span data-t="k61">لا أعرف</span></label>
+</div>
+</div>
+<div class="block">
+<h2 data-t="k66">هل تستخدم مفتاح Shift أثناء الكتابة بالعربية لكتابة الهمزات (أ إ آ) أو التشكيل</h2>
+<div class="opts">
+<label><input name="shift" type="radio" value="always"/><span data-t="k67">دائمًا</span></label>
+<label><input name="shift" type="radio" value="sometimes"/><span data-t="k68">أحيانًا</span></label>
+<label><input name="shift" type="radio" value="rarely"/><span data-t="k69">نادرًا</span></label>
+<label><input name="shift" type="radio" value="never"/><span data-t="k70">لا أستخدمه</span></label>
+</div>
+</div>
+<button class="btn" data-go="instructions" data-t="k44" disabled="" id="formNext">التالي</button>
+</section>
+<section class="glass screen" hidden="" id="instructions">
+<span class="kick" data-t="k71">ثالثًا</span>
+<h1 data-t="k72">مهام الكتابة المضبوطة</h1>
+<div class="block">
+<h2 data-t="k73">تعليمات الجلسة</h2>
+<ol>
+<li data-t="k74">افتح تطبيق الملاحظات في جهاز ماك أو المفكرة على أجهزة ويندوز بجانب هذه الصفحة</li>
+<li data-t="k75">في كل مهمة اكتب النص الأول في تطبيق الملاحظات أو المفكرة ثم ارجع إلى هذه الصفحة واكتب النص الثاني في المربع المخصص</li>
+<li data-t="k76">غيّر لغة لوحة المفاتيح بنفسك عند الحاجة كما تفعل عادةً</li>
+<li data-t="k77">اكتب بسرعتك المعتادة ولا تتعمد الخطأ ولا تتجنبه</li>
+<li data-t="k78">إذا لاحظت خطأً فصححه كما تفعل عادةً</li>
+<li data-t="k79">اكتب النص بنفسك دون نسخ أو لصق</li>
+<li data-t="k80">بعد الانتهاء من كل مهمة اضغط زر التالي</li>
+<li data-t="k81">لا تحفظ الصفحة ما تكتبه في تطبيق الملاحظات أو المفكرة</li>
+</ol>
+</div>
+<div class="block">
+<h2 data-t="k82">مدة الجلسة</h2>
+<p data-t="k83">جلسة واحدة مدتها نحو 20 دقيقة</p>
+</div>
+<button class="btn" data-go="tasks" data-t="k84">ابدأ المهام</button>
+</section>
+<section class="glass screen" hidden="" id="tasks">
+<div class="progress">
+<span id="taskNum"></span>
+<div class="bar"><i id="taskBar"></i></div>
+</div>
+<div class="step">
+<span class="badge">1</span>
+<div>
+<h2 data-t="k85">اكتب هذا النص في تطبيق الملاحظات أو المفكرة</h2>
+<p class="target" dir="auto" id="text1"></p>
+</div>
+</div>
+<div class="step">
+<span class="badge">2</span>
+<div>
+<h2 data-t="k86">ثم ارجع واكتب هذا النص في المربع</h2>
+<p class="target" dir="auto" id="text2"></p>
+</div>
+</div>
+<textarea autocapitalize="off" autocomplete="off" autocorrect="off" dir="auto" id="typing" rows="3" spellcheck="false"></textarea>
+<button class="btn" data-t="k44" disabled="" id="taskNext">التالي</button>
+</section>
+<section class="glass screen" hidden="" id="thanks">
+<h1 id="thanksTitle">جارٍ الحفظ</h1>
+<p id="thanksText">لحظة من فضلك</p>
+<button class="btn" data-t="k89" hidden="" id="retry">إعادة المحاولة</button>
+<div class="block" hidden="" id="pidBox">
+<h2 data-t="k90">رقم المشارك</h2>
+<p class="target" dir="ltr" id="pid"></p>
+<p data-t="k91">احتفظ بهذا الرقم إذا أردت طلب حذف بياناتك خلال شهر من مشاركتك</p>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
