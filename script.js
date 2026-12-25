@@ -8,7 +8,7 @@ const ORDER = ["consent", "form", "instructions", "tasks"];
 
 function show(id) {
   screens.forEach(s => s.hidden = s.id !== id);
-  const at = ORDER.indexOf(id);
+  const at = ORDER.indexOf(id === "choice" ? "tasks" : id);
   const steps = document.getElementById("steps");
   steps.hidden = at < 0;
   steps.querySelectorAll("li").forEach((li, i) => {
@@ -50,7 +50,7 @@ const EN = {
   "k23": "Adults (18 years and older) of both genders who type in Arabic and English daily on a computer, from university students and employees",
   "k24": "What is asked of you",
   "k25": "You answer a short form about your age and your device without your name",
-  "k26": "You complete 12 to 24 typing tasks in one session of about 20 minutes through a web page on a desktop or laptop computer only",
+  "k26": "You complete at least 12 typing tasks then choose to end the session with the Finish button or continue up to 24 tasks in one session of about 20 minutes through a web page on a desktop or laptop computer only",
   "k27": "In each task you type sentences in Notes or Notepad then return to the page and type another text in the box",
   "k28": "Data that is collected",
   "k29": "Your answers to the form without your name",
@@ -63,7 +63,7 @@ const EN = {
   "k36": "What you type outside the box",
   "k37": "Confidentiality",
   "k38": "The information is confidential and used for scientific research only",
-  "k39": "Answers are stored in a protected database that only the research team can access",
+  "k39": "Answers are stored in a password protected database hosted by Supabase on servers in Germany that only the research team can access and the page does not store your IP address with your answers",
   "k40": "The two annotators see the data after anything that identifies the participant is removed",
   "k41": "Personal information may appear incidentally in the texts and is removed before the data is stored",
   "k42": "Risks",
@@ -72,7 +72,7 @@ const EN = {
   "k45": "There is no direct benefit to you from taking part but it helps develop systems that correct wrong keyboard language errors for Arab users",
   "k46": "Participation and withdrawal",
   "k47": "Participation is voluntary and unpaid",
-  "k48": "You may withdraw at any time without giving any reason and without any effect on you and if you close the page before the last task nothing of your answers is saved",
+  "k48": "You may withdraw at any time without giving any reason and without any effect on you and if you close the page before pressing the Finish button nothing of your answers is saved",
   "k49": "You may request deletion of your data within one month of taking part using the participant number given to you at the end of the session",
   "k50": "Data storage",
   "k51": "Raw data is deleted one year after the research ends",
@@ -122,10 +122,10 @@ const EN = {
   "k95": "Type at your usual speed and do not make errors on purpose or try to avoid them",
   "k96": "If you notice an error correct it as you normally do",
   "k97": "Type the text yourself without copying or pasting",
-  "k98": "After finishing each task press Next",
+  "k98": "After finishing each task press Next and after task 12 you can end the session with the Finish button or continue",
   "k99": "The page does not save what you type in Notes or Notepad",
   "k100": "Session duration",
-  "k101": "One session of about 20 minutes in which the participant completes 12 to 24 tasks",
+  "k101": "One session of about 20 minutes in which the participant completes at least 12 tasks then ends the session with the Finish button or continues up to 24 tasks",
   "k102": "Start the tasks",
   "k103": "Type this text in Notes or Notepad",
   "k104": "Then come back and type this text in the box",
@@ -137,7 +137,12 @@ const EN = {
   "kU3": "Form",
   "kU4": "Instructions",
   "kU5": "Tasks",
-  "kU6": "For scientific research purposes only"
+  "kU6": "For scientific research purposes only",
+  "kF1": "Your answers are saved when you press the Finish button",
+  "kF2": "Finish the session and save answers",
+  "kF3": "You have completed 12 tasks",
+  "kF4": "You can now end the session and save your answers or continue the tasks up to 24 tasks",
+  "kF5": "Continue the tasks"
 };
 
 const MSG = {
@@ -181,7 +186,7 @@ function setLang(l) {
     b.setAttribute("aria-pressed", b.dataset.lang === l);
   });
   if (!document.getElementById("tasks").hidden) {
-    document.getElementById("taskNum").textContent = MSG[lang].task(current + 1, TASKS.length);
+    document.getElementById("taskNum").textContent = MSG[lang].task(current + 1, totalShown());
   }
 }
 
@@ -282,14 +287,19 @@ function shuffle(a) {
 }
 
 function pickTasks(counts) {
-  const take = parity => {
+  const order = parity => {
     const group = shuffle(BANK.map((_, i) => i).filter(i => i % 2 === parity));
     group.sort((a, b) => (counts[a + 1] || 0) - (counts[b + 1] || 0));
-    return group.slice(0, 6);
+    return group;
   };
-  return shuffle(take(0).concat(take(1)));
+  const ar = order(0);
+  const en = order(1);
+  const first = shuffle(ar.slice(0, 6).concat(en.slice(0, 6)));
+  const rest = shuffle(ar.slice(6).concat(en.slice(6)));
+  return first.concat(rest);
 }
 
+const MIN_TASKS = 12;
 let PICK = pickTasks({});
 let TASKS = PICK.map(i => BANK[i]);
 
@@ -306,17 +316,23 @@ loadCounts();
 
 const typing = document.getElementById("typing");
 const taskNext = document.getElementById("taskNext");
+const taskFinish = document.getElementById("taskFinish");
 let current = 0;
 let start = 0;
 let events = [];
 data.tasks = [];
 
+function totalShown() {
+  return current < MIN_TASKS ? MIN_TASKS : TASKS.length;
+}
+
 function loadTask() {
   const [t1, t2] = TASKS[current];
-  document.getElementById("taskNum").textContent = MSG[lang].task(current + 1, TASKS.length);
-  document.getElementById("taskBar").style.width = `${(current / TASKS.length) * 100}%`;
+  document.getElementById("taskNum").textContent = MSG[lang].task(current + 1, totalShown());
+  document.getElementById("taskBar").style.width = `${(current / totalShown()) * 100}%`;
   document.getElementById("text1").textContent = t1;
   document.getElementById("text2").textContent = t2;
+  taskFinish.hidden = current < MIN_TASKS;
   typing.value = "";
   taskNext.disabled = true;
   events = [];
@@ -337,7 +353,7 @@ typing.addEventListener("paste", e => {
   events.push({ t: Math.round(performance.now() - start), type: "paste_blocked" });
 });
 
-taskNext.addEventListener("click", () => {
+function recordTask() {
   data.tasks.push({
     task: current + 1,
     bank: PICK[current] + 1,
@@ -347,13 +363,36 @@ taskNext.addEventListener("click", () => {
     events: events,
   });
   current++;
-  if (current < TASKS.length) {
+}
+
+function finish() {
+  data.tasksDone = data.tasks.length;
+  show("thanks");
+  save();
+}
+
+taskNext.addEventListener("click", () => {
+  recordTask();
+  if (current === MIN_TASKS) {
+    show("choice");
+  } else if (current < TASKS.length) {
     loadTask();
     window.scrollTo(0, 0);
   } else {
-    show("thanks");
-    save();
+    finish();
   }
+});
+
+taskFinish.addEventListener("click", () => {
+  if (typing.value.trim() !== "") recordTask();
+  finish();
+});
+
+document.getElementById("choiceFinish").addEventListener("click", finish);
+
+document.getElementById("choiceMore").addEventListener("click", () => {
+  show("tasks");
+  loadTask();
 });
 
 document.querySelector('[data-go="tasks"]').addEventListener("click", loadTask);

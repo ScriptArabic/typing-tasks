@@ -297,6 +297,26 @@ input[type="checkbox"] {
   transition: background .2s;
 }
 
+.btn-alt {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+.btn-alt:hover {
+  background: #EEF2F7 !important;
+}
+
+#taskFinish {
+  margin-inline-start: 12px;
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .btn:hover {
   background: #142740;
 }
