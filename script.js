@@ -4,8 +4,17 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const screens = document.querySelectorAll(".screen");
 
+const ORDER = ["consent", "form", "instructions", "tasks"];
+
 function show(id) {
   screens.forEach(s => s.hidden = s.id !== id);
+  const at = ORDER.indexOf(id);
+  const steps = document.getElementById("steps");
+  steps.hidden = at < 0;
+  steps.querySelectorAll("li").forEach((li, i) => {
+    li.classList.toggle("on", i === at);
+    li.classList.toggle("done", i < at);
+  });
   window.scrollTo(0, 0);
 }
 
@@ -16,97 +25,119 @@ document.querySelectorAll("[data-go]").forEach(btn => {
 const data = {};
 
 const EN = {
-  "k1": "Data Collection Tools for Participants",
-  "k2": "Welcome",
-  "k3": "Research title",
-  "k4": "A context-based AI system that detects and corrects text typed in the wrong keyboard language",
-  "k5": "Principal investigator",
-  "k6": "Prof. Hend Al-Khalifa",
-  "k7": "Institution",
-  "k8": "King Saud University",
-  "k9": "Research team member",
-  "k10": "Hoor Ali Mohammed",
-  "k11": "Start",
-  "k12": "First",
-  "k13": "Participant Letter and Consent",
-  "k14": "Research objectives",
-  "k15": "Collect real examples of typing errors made with the wrong keyboard layout (Arabic and English) from adult users",
-  "k16": "Measure the accuracy of the automatic correction system on these errors and compare it with its accuracy on automatically generated errors",
-  "k17": "Classify the types of actual errors and find how often each type occurs",
-  "k18": "Build a de-identified dataset for researchers to use",
-  "k19": "Participants",
-  "k20": "Adults (18 years and older) of both genders who type in Arabic and English daily on a computer, from university students and employees",
-  "k21": "What is asked of the participant",
-  "k22": "Controlled typing tasks: the participant types specific short texts, switching between two applications and two languages, in one session of about 20 minutes through a web page",
-  "k23": "A natural typing error recording tool that runs on the participant's device for one to two weeks on macOS",
-  "k24": "Data",
-  "k25": "The participant's name is not requested in any tool and each participant is given a number",
-  "k26": "The recording tool records only the word in which the error occurred and the words around it, not everything the participant types",
-  "k27": "The tool does not record password fields and does not send data over the internet",
-  "k28": "The participant reviews their log and deletes anything they wish before submitting it",
-  "k29": "Personal information may appear incidentally in the texts and is removed before the data is stored",
-  "k30": "Confidentiality",
-  "k31": "The information is confidential and used for scientific research only",
-  "k32": "The two annotators see the data after anything that identifies the participant is removed",
-  "k33": "Participation",
-  "k34": "Participation is voluntary and unpaid",
-  "k35": "Data storage",
-  "k36": "Raw data is deleted one year after the research ends",
-  "k37": "The de-identified dataset is kept for scientific research purposes",
-  "k38": "The participant may request deletion of their data within one month of participating using the participant number given to them",
-  "k39": "Consent",
-  "k40": "I agree to take part in this research",
-  "k41": "I agree to the publication of examples of the texts I typed in a research dataset after anything that identifies me is removed (optional)",
-  "k42": "I agree",
-  "k43": "I do not agree",
-  "k44": "Next",
-  "k45": "Second",
-  "k46": "Participant Information Form",
-  "k47": "No name",
-  "k48": "Age group",
-  "k49": "18 to 24",
-  "k50": "25 to 34",
-  "k51": "35 to 44",
-  "k52": "45 and older",
-  "k53": "Device type",
-  "k54": "Desktop computer",
-  "k55": "Laptop",
-  "k56": "Operating system",
-  "k57": "Arabic keyboard layout on Mac",
-  "k58": "Arabic",
-  "k59": "Arabic - PC",
-  "k60": "Arabic - QWERTY",
-  "k61": "I don't know",
-  "k62": "Arabic keyboard layout on Windows",
-  "k63": "Arabic (101)",
-  "k64": "Arabic (102)",
-  "k65": "Arabic (102) AZERTY",
-  "k66": "Do you use the Shift key while typing in Arabic to write hamzas (أ إ آ) or diacritics",
-  "k67": "Always",
-  "k68": "Sometimes",
-  "k69": "Rarely",
-  "k70": "I don't use it",
-  "k71": "Third",
-  "k72": "Controlled Typing Tasks",
-  "k73": "Session instructions",
-  "k74": "Open Notes on a Mac or Notepad on Windows next to this page",
-  "k75": "In each task type the first text in Notes or Notepad then come back to this page and type the second text in the box",
-  "k76": "Change the keyboard language yourself when needed as you normally do",
-  "k77": "Type at your usual speed and do not make errors on purpose or try to avoid them",
-  "k78": "If you notice an error correct it as you normally do",
-  "k79": "Type the text yourself without copying or pasting",
-  "k80": "After finishing each task press Next",
-  "k81": "The page does not save what you type in Notes or Notepad",
-  "k82": "Session duration",
-  "k83": "One session of about 20 minutes",
-  "k84": "Start the tasks",
-  "k85": "Type this text in Notes or Notepad",
-  "k86": "Then come back and type this text in the box",
-  "k87": "Saving",
-  "k88": "One moment please",
-  "k89": "Try again",
-  "k90": "Participant number",
-  "k91": "Keep this number if you want to request deletion of your data within one month of participating"
+  "k1": "Arabic",
+  "k2": "Data Collection Tools for Participants",
+  "k3": "Welcome",
+  "k4": "Research title",
+  "k5": "A context-based AI system that detects and corrects text typed in the wrong keyboard language",
+  "k6": "Principal investigator",
+  "k7": "Prof. Hend S. Al-Khalifa",
+  "k8": "Institution",
+  "k9": "King Saud University, College of Computer and Information Sciences",
+  "k10": "Research team member",
+  "k11": "Hoor Ali Mohammed Alqahtani",
+  "k12": "Start",
+  "k13": "First",
+  "k14": "Participant Letter and Consent",
+  "k15": "Dear participant",
+  "k16": "We invite you to take part in a scientific study of the errors that happen when typing in the wrong keyboard language, such as typing an Arabic word while the keyboard is set to English so that meaningless English letters come out, or the opposite. Please kindly read this letter before you decide to take part",
+  "k17": "Research objectives",
+  "k18": "Collect real examples of typing errors made with the wrong keyboard layout (Arabic and English) from adult users",
+  "k19": "Measure the accuracy of the automatic correction system on these errors and compare it with its accuracy on automatically generated errors",
+  "k20": "Classify the types of actual errors and find how often each type occurs",
+  "k21": "Build a de-identified dataset for researchers to use",
+  "k22": "Who takes part",
+  "k23": "Adults (18 years and older) of both genders who type in Arabic and English daily on a computer, from university students and employees",
+  "k24": "What is asked of you",
+  "k25": "You answer a short form about your age and your device without your name",
+  "k26": "You complete 12 to 24 typing tasks in one session of about 20 minutes through a web page on a desktop or laptop computer only",
+  "k27": "In each task you type sentences in Notes or Notepad then return to the page and type another text in the box",
+  "k28": "Data that is collected",
+  "k29": "Your answers to the form without your name",
+  "k30": "Everything you type in the box on the page letter by letter with what you delete and the timing of each key press in order to know the moment an error happens and the moment it is corrected because you may correct your error before pressing Next so it does not appear in the final text",
+  "k31": "Browser type and operating system to make sure the tasks were done on a computer",
+  "k32": "Each participant is given a number shown at the end of the session",
+  "k33": "Data that is not collected",
+  "k34": "Your name or any information that identifies you",
+  "k35": "What you type in Notes or Notepad since the page cannot reach it",
+  "k36": "What you type outside the box",
+  "k37": "Confidentiality",
+  "k38": "The information is confidential and used for scientific research only",
+  "k39": "Answers are stored in a protected database that only the research team can access",
+  "k40": "The two annotators see the data after anything that identifies the participant is removed",
+  "k41": "Personal information may appear incidentally in the texts and is removed before the data is stored",
+  "k42": "Risks",
+  "k43": "There are no expected risks beyond normal computer use since the texts are set in advance and you are not asked to type any personal information",
+  "k44": "Benefits",
+  "k45": "There is no direct benefit to you from taking part but it helps develop systems that correct wrong keyboard language errors for Arab users",
+  "k46": "Participation and withdrawal",
+  "k47": "Participation is voluntary and unpaid",
+  "k48": "You may withdraw at any time without giving any reason and without any effect on you and if you close the page before the last task nothing of your answers is saved",
+  "k49": "You may request deletion of your data within one month of taking part using the participant number given to you at the end of the session",
+  "k50": "Data storage",
+  "k51": "Raw data is deleted one year after the research ends",
+  "k52": "The de-identified dataset is kept for scientific research purposes",
+  "k53": "Contact",
+  "k54": "For questions or to request data deletion contact the principal investigator by email: [university email]",
+  "k55": "Consent",
+  "k56": "I confirm that I am 18 years old or older",
+  "k57": "I have read this letter and I agree to take part in this research",
+  "k58": "I agree to the publication of examples of the texts I typed in a research dataset after anything that identifies me is removed (optional)",
+  "k59": "I agree",
+  "k60": "I do not agree",
+  "k61": "The tasks start only after ticking the confirmation and consent",
+  "k62": "Next",
+  "k63": "Second",
+  "k64": "Participant Information Form",
+  "k65": "No name and all questions are required",
+  "k66": "Age group",
+  "k67": "18 to 24",
+  "k68": "25 to 34",
+  "k69": "35 to 44",
+  "k70": "45 and older",
+  "k71": "Device type",
+  "k72": "Desktop computer",
+  "k73": "Laptop",
+  "k74": "Operating system",
+  "k75": "Arabic keyboard layout on Mac",
+  "k76": "Arabic - PC",
+  "k77": "Arabic - QWERTY",
+  "k78": "I don't know",
+  "k79": "Arabic keyboard layout on Windows",
+  "k80": "Arabic (101)",
+  "k81": "Arabic (102)",
+  "k82": "Arabic (102) AZERTY",
+  "k83": "Do you use the Shift key while typing in Arabic to write hamzas (أ إ آ) or diacritics",
+  "k84": "Always",
+  "k85": "Sometimes",
+  "k86": "Rarely",
+  "k87": "I don't use it",
+  "k88": "Third",
+  "k89": "Controlled Typing Tasks",
+  "k90": "Session instructions",
+  "k91": "The tasks are done on a desktop or laptop computer only and not on a phone or tablet",
+  "k92": "Open Notes on a Mac or Notepad on Windows next to this page",
+  "k93": "In each task type the first text in Notes or Notepad then come back to this page and type the second text in the box",
+  "k94": "Change the keyboard language yourself when needed as you normally do",
+  "k95": "Type at your usual speed and do not make errors on purpose or try to avoid them",
+  "k96": "If you notice an error correct it as you normally do",
+  "k97": "Type the text yourself without copying or pasting",
+  "k98": "After finishing each task press Next",
+  "k99": "The page does not save what you type in Notes or Notepad",
+  "k100": "Session duration",
+  "k101": "One session of about 20 minutes in which the participant completes 12 to 24 tasks",
+  "k102": "Start the tasks",
+  "k103": "Type this text in Notes or Notepad",
+  "k104": "Then come back and type this text in the box",
+  "k105": "Try again",
+  "k106": "Participant number",
+  "k107": "Keep this number if you want to request deletion of your data within one month of participating",
+  "kU1": "King Saud University",
+  "kU2": "College of Computer and Information Sciences",
+  "kU3": "Form",
+  "kU4": "Instructions",
+  "kU5": "Tasks",
+  "kU6": "For scientific research purposes only"
 };
 
 const MSG = {
@@ -162,11 +193,17 @@ document.querySelectorAll("#langSeg button").forEach(b => {
 const agree = document.getElementById("agree");
 const consentNext = document.getElementById("consentNext");
 
-agree.addEventListener("change", () => {
-  consentNext.disabled = !agree.checked;
-});
+const adult = document.getElementById("adult");
+
+function checkConsent() {
+  consentNext.disabled = !(agree.checked && adult.checked);
+}
+
+agree.addEventListener("change", checkConsent);
+adult.addEventListener("change", checkConsent);
 
 consentNext.addEventListener("click", () => {
+  data.adult = true;
   data.consent = true;
   data.publish = document.querySelector('input[name="publish"]:checked').value;
 });
@@ -209,7 +246,7 @@ formNext.addEventListener("click", () => {
   data.shift = answer("shift");
 });
 
-const TASKS = [
+const BANK = [
   ["Buy a phone charger", "هل وصلك الإيميل الذي أرسلته صباحًا؟"],
   ["موعد المراجعة يوم الأحد", "Hi Sara, are you free on Sunday?"],
   ["Pay the internet bill", "لو تقدر ترسل لي الرابط على WhatsApp"],
@@ -220,9 +257,52 @@ const TASKS = [
   ["الواجب صفحة خمسين", "I sent the file to نورة yesterday"],
   ["Book a table for Friday", "سعر التذكرة كم؟ ابغى ادفع ب Apple Pay"],
   ["اجتماع الفريق يوم الأحد", "Nah I can't come, let's meet on Zoom at 3:30 PM"],
-  ["Update the website", "هي قالت إن الـdeadline بكرة"],
+  ["Update the website", "قالت إن الـdeadline بكرة"],
   ["أرسل الرابط للمجموعة", "Can you share the link with the group?"],
+  ["Call the bank tomorrow", "يرجى إرسال التقرير النهائي قبل نهاية الأسبوع"],
+  ["راجع ملاحظات الاجتماع", "Did you submit the assignment?"],
+  ["Check the meeting time", "الاجتماع بكرة في Teams وبعده نكمل الشغل"],
+  ["جهز العرض للمشروع", "I'll call سارة after the meeting"],
+  ["Submit the form", "غيرت الـpassword حق الإيميل الجامعي"],
+  ["موعد المحاضرة الساعة عشرة", "Please send me the PDF before Monday"],
+  ["Book the meeting room", "دفعت رسوم التسجيل ب STC Pay أمس"],
+  ["راجع الفصل الثالث", "Let's meet at 4:15 PM, OK?"],
+  ["Reply to the email", "وش رايك نخلص المشروع قبل الإجازة؟"],
+  ["أرسل الجدول للفريق", "Our manager خالد will join us later"],
+  ["Print the assignment", "ممكن ترسل لي الملف على Outlook"],
+  ["حدد موعد الاجتماع", "Can we move the meeting to Thursday?"],
 ];
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const k = Math.floor(Math.random() * (i + 1));
+    [a[i], a[k]] = [a[k], a[i]];
+  }
+  return a;
+}
+
+function pickTasks(counts) {
+  const take = parity => {
+    const group = shuffle(BANK.map((_, i) => i).filter(i => i % 2 === parity));
+    group.sort((a, b) => (counts[a + 1] || 0) - (counts[b + 1] || 0));
+    return group.slice(0, 6);
+  };
+  return shuffle(take(0).concat(take(1)));
+}
+
+let PICK = pickTasks({});
+let TASKS = PICK.map(i => BANK[i]);
+
+async function loadCounts() {
+  const { data: rows, error } = await db.rpc("task_counts");
+  if (error || !rows) return;
+  const counts = {};
+  rows.forEach(r => { counts[r.bank] = r.n; });
+  PICK = pickTasks(counts);
+  TASKS = PICK.map(i => BANK[i]);
+}
+
+loadCounts();
 
 const typing = document.getElementById("typing");
 const taskNext = document.getElementById("taskNext");
@@ -260,6 +340,7 @@ typing.addEventListener("paste", e => {
 taskNext.addEventListener("click", () => {
   data.tasks.push({
     task: current + 1,
+    bank: PICK[current] + 1,
     text1: TASKS[current][0],
     text2: TASKS[current][1],
     final: typing.value,
